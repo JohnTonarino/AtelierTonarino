@@ -99,8 +99,8 @@
       el('div', { class: 'work-body' },
         el('div', { class: 'work-title' }, el('h3', {}, w.ja), w.year ? el('span', { class: 'work-year' }, String(w.year)) : null),
         w.title && w.title !== w.ja ? el('span', { class: 'work-sub' }, w.title) : null,
-        boothUrl ? el('a', { class: 'booth-link', href: boothUrl }, 'BOOTHで見る', extIcon()) : null,
-        w.tags && w.tags.length ? el('ul', { class: 'tags' }, w.tags.map((t) => el('li', {}, t))) : null
+        w.tags && w.tags.length ? el('ul', { class: 'tags' }, w.tags.map((t) => el('li', {}, t))) : null,
+        boothUrl ? el('a', { class: 'booth-link', href: boothUrl }, 'BOOTHで見る', extIcon()) : null
       )
     );
   }
