@@ -8,11 +8,10 @@ WOFF2 を assets/fonts/ に書き出します。ここにない文字はシス�
   pip install fonttools brotli
   Google Fonts から次の3ファミリーをダウンロードし、中の .ttf を tools/fonts-src/ に置く。
   ライセンス文はファミリーごとに著作権表記が違うので、zip 内の OFL.txt を
-  OFL-DelaGothicOne.txt / OFL-ZenMaruGothic.txt / OFL-Yomogi.txt に名前を変えて同じ場所へ。
+  OFL-DelaGothicOne.txt / OFL-ZenMaruGothic.txt に名前を変えて同じ場所へ。
   （tools/fonts-src/ は .gitignore 済み）
     - Dela Gothic One   → DelaGothicOne-Regular.ttf
     - Zen Maru Gothic   → ZenMaruGothic-Medium.ttf / -Bold.ttf / -Black.ttf
-    - Yomogi            → Yomogi-Regular.ttf
 
 実行（作品やログで新しい漢字が増えたらもう一度）:
   python tools/build_fonts.py
@@ -34,7 +33,6 @@ FONTS = [
     "ZenMaruGothic-Medium",
     "ZenMaruGothic-Bold",
     "ZenMaruGothic-Black",
-    "Yomogi-Regular",
 ]
 
 # いつでも入れておく文字: ASCII、ひらがな、カタカナ、よく使う記号、全角英数
@@ -82,8 +80,8 @@ def main() -> None:
     for lic in licenses:
         shutil.copy2(lic, OUT / lic.name)
         print(f"  {lic.name} をコピーしました")
-    if len(licenses) < 3:
-        print("[注意] ライセンス文が3つ揃っていません。OFL-DelaGothicOne.txt / OFL-ZenMaruGothic.txt / OFL-Yomogi.txt を tools/fonts-src/ に置いてください。")
+    if len(licenses) < 2:
+        print("[注意] ライセンス文が2つ揃っていません。OFL-DelaGothicOne.txt / OFL-ZenMaruGothic.txt を tools/fonts-src/ に置いてください。")
 
 
 if __name__ == "__main__":
