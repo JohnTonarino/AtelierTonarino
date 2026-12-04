@@ -51,5 +51,5 @@ python -m http.server 8000
 
 ## ライセンス
 
-- フォント: Dela Gothic One / Zen Maru Gothic / Yomogi — SIL Open Font License 1.1（`assets/fonts/OFL-*.txt`）
+- フォント: Dela Gothic One / Zen Maru Gothic — SIL Open Font License 1.1（`assets/fonts/OFL-*.txt`）
 - それ以外（コード・画像・動画）: © Atelier Tonarino. All rights reserved.
