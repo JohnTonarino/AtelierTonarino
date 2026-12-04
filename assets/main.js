@@ -185,6 +185,27 @@
     show();
   }
 
+  /* ---------- recent ---------- */
+  const RECENT_COUNT = 3;
+  function renderRecent(works) {
+    // date つきの作品を新しい順に優先し、足りない分は works.json の並び順で埋める
+    const dated = works.filter((w) => w.date).sort((a, b) => String(b.date).localeCompare(String(a.date)));
+    const rest = works.filter((w) => !w.date);
+    const items = dated.concat(rest).slice(0, RECENT_COUNT);
+    if (!items.length) return;
+    $('recent-list').replaceChildren(...items.map((w) => {
+      const label = w.date ? String(w.date).slice(5).replace('-', '.') : String(w.year || '');
+      const hasMedia = w.media === 'video' || w.media === 'image';
+      const boothUrl = w.booth === true ? BOOTH_TOP : w.booth;
+      const name = [w.ja, w.note ? el('span', { class: 'recent-note' }, w.note) : null];
+      const item = hasMedia
+        ? el('button', { class: 'recent-item', type: 'button', onclick: () => openLightbox(w) }, ...name)
+        : el('a', { class: 'recent-item', href: boothUrl || '#works' }, ...name);
+      return el('li', {}, el('span', { class: 'recent-date' }, label), item);
+    }));
+    $('recent').hidden = false;
+  }
+
   /* ---------- log ---------- */
   function renderLog(entries) {
     $('log-list').replaceChildren(...entries.map((e, i) => {
@@ -219,6 +240,7 @@
     fetch('data/works.json').then((r) => r.json()),
     fetch('data/log.json').then((r) => r.json())
   ]).then(([works, log]) => {
+    renderRecent(works);
     works = works.slice().sort(byYearDesc);
     setupToday(works);
     renderChips(works);
